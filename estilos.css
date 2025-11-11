@@ -1,0 +1,129 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #d6c6c6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.calculadora {
+    background-color: #2d3aadda;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 50px rgb(68, 58, 58);
+    width: 100%;
+    max-width: 320px;
+}
+
+.pantalla {
+    background-color: #8bb7e993;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: right;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    word-wrap: break-word;
+    word-break: break-all;
+    overflow: hidden;
+}
+
+.botones {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+}
+
+.boton {
+    background-color: #368bec73;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: 500px;
+    padding: 20px;
+    cursor: wait;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.boton:hover {
+    background-color: rgb(80, 116, 235);
+    transform: scale(0.95);
+}
+
+.boton:active {
+    /*cambia el temaño de los botones al pasar el cursor*/
+    transform: scale(0.90);
+}
+
+.boton-operador {
+    background-color: #0d91ce;
+}
+
+.boton-operador:hover {
+    /*al pasar el cursor cambia sutilmente el color de los botones*/
+    background-color: #539af7;
+}
+
+.boton-especial {
+    background-color:  #70adf373;
+}
+
+.boton-cero {
+    /*hace que ocupe mas de una columna*/
+    grid-column: span 2;
+}
+
+/*Animación de pulsación*/
+@keyframes pulsar {
+    0% {
+        /*Al inicio de la amimacion va a estar en su tamaño normal*/
+        transform: scale(1);
+    }
+    50% {
+        /*a mitad de la animacion el elemento se encoge al 95% */
+        transform: scale(0.95);
+    }
+    100% {
+        /*al final de la animacion vuelve a su tamaño normal*/
+        transform: scale(1);
+    }
+}
+
+.pulsar {
+    animation: pulsar 0.1s ease-in-out;
+}
+
+/*Responsive*/
+@media (max-width: 400px) {
+    /*Aumenta el relleno interno a 15 píxeles.*/
+    .calculadora {
+        padding: 15px;
+    }
+    /*Aumenta el relleno interno de cada botón y establece 
+    el tamaño de la fuente del texto en los botones a 18 píxeles*/
+    .boton {
+        padding: 15px;
+        font-size: 18px;
+    }
+    /*Asegura que la pantalla siempre tenga una altura mínima de 60 píxeles*/
+    .pantalla {
+        font-size: 24px;
+        padding: 15px;
+        min-height: 60px;
+    }
+    }
